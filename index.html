@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이가이 포트폴리오</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --cream:#fff9e8;
+    --cream-2:#fff3d6;
+    --green:#203b28;
+    --green-soft:#e3ece4;
+    --ink:#26332a;
+    --sub:#66705f;
+    --line:#dce5dc;
+    --card:#ffffffcc;
+    --accent:#b88c60;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans KR","Noto Sans SC","Malgun Gothic",system-ui,sans-serif;
+    background:var(--cream);color:var(--ink);line-height:1.7;
+    max-width:1100px;margin:0 auto;padding:0 24px;
+  }
+  a{color:inherit;}
+
+  /* ===== 네비게이션 ===== */
+  nav{
+    position:sticky;top:0;z-index:30;background:rgba(255,249,232,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    margin:0 -24px;padding:0 24px;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;flex-wrap:wrap;gap:8px;}
+  .logo{font-weight:700;font-size:18px;color:var(--green);}
+  .nav-links{display:flex;gap:22px;flex-wrap:wrap;}
+  .nav-links a{text-decoration:none;color:var(--sub);font-size:15px;font-weight:500;}
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--green);}
+
+  /* ===== 히어로 / 소개 ===== */
+  .section-wrap{
+    display:grid;grid-template-columns:1fr 420px;gap:32px;
+    padding:48px 0 32px;align-items:start;
+  }
+  h1{font-size:38px;line-height:1.25;color:var(--green);margin-bottom:10px;}
+  .sub-desc{color:var(--sub);margin-bottom:18px;font-size:16px;}
+  .intro-text p{margin-bottom:20px;color:var(--ink);}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--green);color:var(--cream);
+    padding:11px 20px;border-radius:10px;border:none;cursor:pointer;
+    font-size:15px;font-weight:500;text-decoration:none;
+    font-family:inherit;
+  }
+  .btn:hover{opacity:.9;}
+  .btn.ghost{background:var(--green-soft);color:var(--green);}
+
+  .scene-motion{
+    background:var(--cream-2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;position:relative;
+    box-shadow:0 10px 24px rgba(32,59,40,.10);
+  }
+  .scene-motion svg{width:100%;height:auto;display:block;}
+  .scene-caption{font-size:13px;color:var(--sub);text-align:center;margin-top:10px;}
+
+  /* ===== 공통 섹션 ===== */
+  section.block{padding:34px 0;}
+  .section-title{
+    font-size:23px;font-weight:700;color:var(--green);
+    margin-bottom:20px;display:flex;align-items:center;gap:12px;
+  }
+  .section-title::before{content:"";width:8px;height:24px;border-radius:4px;background:var(--green);}
+
+  .card-container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:10px;
+  }
+  .card h3{font-size:17px;color:var(--green);}
+  .card .tag{font-size:13px;color:var(--accent);font-weight:500;}
+  .card p{font-size:14px;color:var(--sub);}
+  .card .btn{margin-top:auto;align-self:flex-start;padding:8px 15px;font-size:14px;}
+
+  ul.plain{list-style:none;}
+  ul.plain li{padding:6px 0;color:var(--sub);}
+  ul.plain li::before{content:"·";color:var(--green);font-weight:700;margin-right:8px;}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
+  .skill h4{font-size:16px;color:var(--green);margin-bottom:8px;}
+
+  .contact-list{display:flex;flex-direction:column;gap:14px;}
+  .contact-item{
+    display:flex;align-items:center;gap:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:18px 22px;
+  }
+  .contact-item .ico{
+    width:40px;height:40px;border-radius:12px;background:var(--green-soft);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;
+  }
+  .contact-item .label{font-size:13px;color:var(--sub);}
+  .contact-item .value{font-size:15px;font-weight:500;}
+
+  footer{
+    margin-top:48px;padding:24px 0 32px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--sub);text-align:center;
+  }
+  .note{font-size:13px;color:var(--sub);margin-top:14px;}
+
+  /* ===== 상세보기 모달 ===== */
+  dialog#detail{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--cream);max-width:520px;width:90%;padding:0;
+  }
+  dialog::backdrop{background:rgba(32,59,40,.35);}
+  .modal-body{padding:28px;}
+  .modal-body h3{color:var(--green);margin-bottom:14px;font-size:19px;}
+  .modal-body dl{display:grid;gap:12px;}
+  .modal-body dt{font-weight:700;color:var(--green);font-size:14px;}
+  .modal-body dd{color:var(--sub);font-size:14px;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;}
+
+  /* ===== 반응형 ===== */
+  @media (max-width:860px){
+    .section-wrap{grid-template-columns:1fr;}
+    .card-container,.skill-grid{grid-template-columns:1fr;}
+    h1{font-size:30px;}
+  }
+  @media (max-width:600px){
+    body{padding:0 16px;}
+    nav{margin:0 -16px;padding:0 16px;}
+    .nav-links{gap:14px;}
+    .nav-links a{font-size:14px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scene-motion{transform:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 네비게이션 ===== -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">이가이 · Portfolio</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#project">Projects</a>
+      <a href="#skill">Skills</a>
+      <a href="#activity">Journey</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 소개 ===== -->
+<div class="section-wrap" id="about">
+  <div class="intro-text">
+    <h1>안녕하세요, 이가이입니다.</h1>
+    <p class="sub-desc">21세 · 가톨릭대학교 경영학과 재학 · Catholic University of Korea</p>
+    <p>
+      경영학을 전공하며 마케팅, 전략, 조직행동 등 경영 전반에 걸친 기초를 쌓고 있습니다.
+      데이터와 비즈니스를 연결하는 분석적 사고에 관심이 있으며, 수업 과제와 팀 프로젝트를 통해
+      사례 조사·문서 정리·발표 역량을 키워 왔습니다.
+    </p>
+    <button class="btn" type="button" data-scroll="#project">프로젝트 살펴보기</button>
+  </div>
+
+  <!-- 작업실 일러스트 (별도 .scene-motion 요소) -->
+  <div class="scene-motion" id="studio" aria-label="데이터 작업실 일러스트">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="듀얼 모니터, 캐릭터, 나무 책상, 식물, 머그컵이 있는 작업실">
+      <!-- 배경 -->
+      <rect width="420" height="360" fill="#fff6e0" rx="12"/>
+      <!-- 창문 -->
+      <rect x="30" y="40" width="90" height="70" fill="#e8efeb" rx="8" stroke="#c9d8cb" stroke-width="2"/>
+      <line x1="75" y1="40" x2="75" y2="110" stroke="#c9d8cb" stroke-width="2"/>
+      <!-- 책상 -->
+      <rect x="50" y="230" width="320" height="16" fill="#b88c60" rx="3"/>
+      <rect x="70" y="246" width="14" height="70" fill="#9c7448" rx="2"/>
+      <rect x="316" y="246" width="14" height="70" fill="#9c7448" rx="2"/>
+      <!-- 듀얼 모니터 -->
+      <rect x="80" y="120" width="110" height="82" fill="#eef3ee" stroke="#44544a" stroke-width="2" rx="6"/>
+      <rect x="92" y="132" width="86" height="8" fill="#c9d8cb" rx="2"/>
+      <rect x="92" y="148" width="60" height="8" fill="#dce5dc" rx="2"/>
+      <rect x="80" y="202" width="110" height="8" fill="#44544a" rx="2"/>
+      <rect x="128" y="210" width="14" height="14" fill="#44544a"/>
+      <rect x="210" y="120" width="110" height="82" fill="#eef3ee" stroke="#44544a" stroke-width="2" rx="6"/>
+      <rect x="222" y="132" width="86" height="8" fill="#c9d8cb" rx="2"/>
+      <rect x="222" y="148" width="70" height="8" fill="#dce5dc" rx="2"/>
+      <rect x="210" y="202" width="110" height="8" fill="#44544a" rx="2"/>
+      <rect x="258" y="210" width="14" height="14" fill="#44544a"/>
+      <!-- 식물 -->
+      <rect x="340" y="180" width="34" height="30" fill="#c98a5a" rx="4"/>
+      <circle cx="357" cy="160" r="24" fill="#70a878"/>
+      <circle cx="344" cy="170" r="14" fill="#5f9a68"/>
+      <!-- 캐릭터 -->
+      <circle cx="190" cy="180" r="30" fill="#f9d8bc"/>
+      <circle cx="180" cy="176" r="3" fill="#333"/>
+      <circle cx="200" cy="176" r="3" fill="#333"/>
+      <path d="M183 188 Q190 193 197 188" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="158" y="212" width="64" height="34" fill="#72a978" rx="10"/>
+      <!-- 머그컵 -->
+      <ellipse cx="100" cy="222" rx="18" ry="12" fill="#e3ece4" stroke="#9fb8a3" stroke-width="2"/>
+      <path d="M118 218 q10 2 0 10" fill="none" stroke="#9fb8a3" stroke-width="2"/>
+    </svg>
+    <p class="scene-caption">데이터와 비즈니스를 정리하는 나의 작업실 공간입니다.</p>
+    <div style="margin-top:10px;text-align:center;">
+      <button class="btn ghost" id="motionToggle" type="button" aria-pressed="false">움직임 멈춤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 프로젝트 ===== -->
+<section class="block" id="project">
+  <h2 class="section-title">Projects · 프로젝트 3건</h2>
+  <div class="card-container">
+    <div class="card">
+      <span class="tag">수업 과제 · 마케팅</span>
+      <h3>소비자 행동 분석 리포트</h3>
+      <p>특정 브랜드·제품의 소비자 반응을 조사하고 구매 행동 패턴을 정리한 팀 과제입니다.</p>
+      <button class="btn" type="button" data-detail="p1">상세보기</button>
+    </div>
+    <div class="card">
+      <span class="tag">수업 과제 · 경영전략</span>
+      <h3>패스트푸드 기업 자동화 사례 조사</h3>
+      <p>KFC와 맥도날드의 로봇·자동화 도입 사례를 비교하고 경영 전략 차이를 분석한 발표 자료입니다.</p>
+      <button class="btn" type="button" data-detail="p2">상세보기</button>
+    </div>
+    <div class="card">
+      <span class="tag">수업 실습 · 정보</span>
+      <h3>나의 첫 웹 포트폴리오 제작</h3>
+      <p>경영정보론 실습에서 HTML·CSS·JavaScript를 활용해 자신의 소개 페이지를 직접 제작하고 배포했습니다.</p>
+      <button class="btn" type="button" data-detail="p3">상세보기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 스킬 ===== -->
+<section class="block" id="skill">
+  <h2 class="section-title">Skills · 역량</h2>
+  <div class="skill-grid">
+    <div class="skill">
+      <h4>경영 지식</h4>
+      <ul class="plain">
+        <li>경영전략 · 마케팅</li>
+        <li>조직행동 · 소비자행동</li>
+        <li>재무회계 기초</li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h4>도구</h4>
+      <ul class="plain">
+        <li>한글·엑셀·PPT 문서 작성</li>
+        <li>HTML 기초 웹 페이지</li>
+        <li>데이터 정리·시각화 기초</li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h4>언어</h4>
+      <ul class="plain">
+        <li>중국어 (모국어)</li>
+        <li>한국어 (유학 생활)</li>
+        <li>영어 (수업 독해·과제)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 활동 ===== -->
+<section class="block" id="activity">
+  <h2 class="section-title">Journey · 활동 기록</h2>
+  <div class="card-container">
+    <div class="card">
+      <span class="tag">대학 전공 수업</span>
+      <h3>경영학 전공 이수</h3>
+      <p>경영전략, 마케팅, 조직행동, 재무회계 등 핵심 전공 과목을 수강하며 경영 기초를 학습했습니다.</p>
+    </div>
+    <div class="card">
+      <span class="tag">경영정보론 실습</span>
+      <h3>웹 포트폴리오 실습</h3>
+      <p>생성형 AI와 함께 HTML 초안을 작성하고, 직접 검토·수정한 뒤 GitHub와 Cloudflare로 배포하는 경험을 했습니다.</p>
+    </div>
+    <div class="card">
+      <span class="tag">팀 과제·발표</span>
+      <h3>사례 조사와 발표</h3>
+      <p>조별 과제에서 자료 조사, 문서 정리, 발표 자료 준비를 담당하며 협업 경험을 쌓았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 연락처 ===== -->
+<section class="block" id="contact">
+  <h2 class="section-title">Contact · 연락처</h2>
+  <div class="contact-list">
+    <div class="contact-item">
+      <div class="ico">✉️</div>
+      <div>
+        <div class="label">이메일 Email</div>
+        <div class="value">2601185793@qq.com</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ico">📍</div>
+      <div>
+        <div class="label">소속</div>
+        <div class="value">가톨릭대학교 경영학과 재학</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">※ 본 페이지는 수업 실습용 포트폴리오이며, 일부 프로젝트는 강의 과제를 기준으로 작성된 예시 내용입니다.</p>
+</section>
+
+<footer>
+  <div>© 2026 이가이(Lee Jiayi) · Portfolio</div>
+</footer>
+
+<!-- ===== 상세보기 모달 ===== -->
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="modal-body">
+    <h3 id="detailTitle"></h3>
+    <dl id="detailBody"></dl>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="detailClose">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ===== 프로젝트 상세 데이터 ===== */
+const projects = {
+  p1:{
+    title:"소비자 행동 분석 리포트",
+    rows:[
+      ["문제", "특정 제품에 대한 소비자의 구매 동기와 반응을 정량·정성적으로 정리할 필요가 있었습니다."],
+      ["내 역할", "조별 과제에서 자료 수집과 소비자 의견 분석, 리포트 문서 정리를 담당했습니다."],
+      ["방법", "설문·후기 내용을 분류하고 구매 요인을 정리한 뒤, 엑셀과 한글로 결과를 정리했습니다."],
+      ["결과", "소비자가 중요하게 생각하는 요인을 도출하고 조별 발표 자료로 정리했습니다."]
+    ]
+  },
+  p2:{
+    title:"패스트푸드 기업 자동화 사례 조사",
+    rows:[
+      ["문제", "로봇·자동화 기술이 패스트푸드 운영에 어떤 가치를 주는지 이해할 필요가 있었습니다."],
+      ["내 역할", "KFC와 맥도날드의 도입 사례를 조사하고 두 기업의 기술 접근 방식을 비교했습니다."],
+      ["방법", "기업 사례 자료를 수집해 단일 업무 자동화와 전체 매장 시스템 자동화로 구분해 분석했습니다."],
+      ["결과", "로봇이 반복 업무를 맡고 인력은 판단·서비스에 집중한다는 결론을 발표 자료로 정리했습니다."]
+    ]
+  },
+  p3:{
+    title:"나의 첫 웹 포트폴리오 제작",
+    rows:[
+      ["문제", "경영정보론 실습에서 자신의 소개를 담은 웹 페이지를 직접 제작하고 공개 URL을 만들어야 했습니다."],
+      ["내 역할", "AI 초안을 검토해 내용을 본인 정보로 교정하고, 레이아웃·반응형·동작 효과를 직접 수정했습니다."],
+      ["방법", "HTML·CSS·JavaScript를 하나의 index.html 파일로 작성하고 GitHub 저장소에 업로드한 뒤 배포했습니다."],
+      ["결과", "PC와 모바일에서 열리는 공개 포트폴리오 페이지를 완성했습니다."]
+    ]
+  }
+};
+
+/* ===== 상세보기 열기/닫기 ===== */
+const modal = document.getElementById("detail");
+const detailTitle = document.getElementById("detailTitle");
+const detailBody = document.getElementById("detailBody");
+const closeBtn = document.getElementById("detailClose");
+
+document.querySelectorAll("[data-detail]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const data = projects[btn.dataset.detail];
+    detailTitle.textContent = data.title;
+    detailBody.innerHTML = data.rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+    modal.showModal();
+  });
+});
+closeBtn.addEventListener("click",()=>modal.close());
+modal.addEventListener("click",e=>{ if(e.target===modal) modal.close(); });
+
+/* ===== 메뉴·버튼 스크롤 이동 ===== */
+document.querySelectorAll("[data-scroll]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = document.querySelector(btn.dataset.scroll);
+    if(target) target.scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ===== 작업실 동작 효과 (.scene-motion) ===== */
+(function(){
+  const el = document.getElementById("studio");
+  if(!el) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = window.matchMedia("(hover: none)").matches;
+  let paused = false;
+  let rafId = null;
+  let mouseX = 0, mouseY = 0;
+  let scrollY = 0;
+
+  const toggle = document.getElementById("motionToggle");
+
+  function setPaused(v){
+    paused = v;
+    toggle.setAttribute("aria-pressed", String(v));
+    toggle.textContent = v ? "움직임 재개" : "움직임 멈춤";
+    if(v){ cancelAnimationFrame(rafId); el.style.transform = "none"; }
+    else { rafId = requestAnimationFrame(tick); }
+  }
+  toggle.addEventListener("click",()=>setPaused(!paused));
+
+  // 마우스 추적 (PC에서만, 모바일 터치에서는 끔)
+  if(!isTouch && !reduceMotion){
+    window.addEventListener("mousemove",e=>{
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    });
+  }
+
+  // 스크롤 응답: 최대 20px 위로 이동
+  function onScroll(){
+    const maxUp = 20;
+    const ratio = Math.min(window.scrollY / 600, 1);
+    scrollY = -ratio * maxUp;
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  function tick(now){
+    // 약 7초 주기 상하 부유 5px
+    const t = (now / 7000) * Math.PI * 2;
+    const floatY = Math.sin(t) * 5;
+    // 마우스 기울기 최대 4도, 좌우 약간 이동
+    const tilt = reduceMotion ? 0 : mouseX * 4;
+    const mx = reduceMotion ? 0 : mouseX * 8;
+    const my = reduceMotion ? 0 : mouseY * 4;
+    el.style.transform =
+      `translate3d(${mx}px, ${floatY + my + scrollY}px, 0) rotate(${tilt}deg)`;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // 탭이 숨겨지면 애니메이션 멈춤, 다시 보이면 재개
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){ cancelAnimationFrame(rafId); }
+    else if(!paused){ rafId = requestAnimationFrame(tick); }
+  });
+
+  if(!reduceMotion){ rafId = requestAnimationFrame(tick); }
+})();
+</script>
+</body>
+</html>
